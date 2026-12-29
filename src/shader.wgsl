@@ -1,15 +1,20 @@
+struct Uniforms {
+    resolution: vec2<f32>,
+    time: f32,
+    _pad: f32,
+};
+
+@group(0) @binding(0) var<uniform> u: Uniforms;
+
 struct VertexOutput {
     @builtin(position) clip_position: vec4<f32>,
     @location(0) uv: vec2<f32>,
 };
 
-@vertex 
+@vertex
 fn vs_main(@builtin(vertex_index) index: u32) -> VertexOutput {
     var out: VertexOutput;
-    let uv = vec2<f32>(
-        f32((index << 1u) & 2u),
-        f32(index & 2u),
-    );
+    let uv = vec2<f32>(f32((index << 1u) & 2u), f32(index & 2u));
     out.uv = uv;
     out.clip_position = vec4<f32>(uv * 2.0 - 1.0, 0.0, 1.0);
     return out;
@@ -17,7 +22,22 @@ fn vs_main(@builtin(vertex_index) index: u32) -> VertexOutput {
 
 @fragment
 fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
-    let d = distance(in.uv, vec2<f32>(0.5, 0.5));
-    let circle = 1.0 - smoothstep(0.2, 0.22, d);
-    return vec4<f32>(circle, circle, circle, 1.0);
+    let aspect = u.resolution.x / u.resolution.y;
+    let p = vec2<f32>(in.uv.x * aspect, in.uv.y);
+    let t = u.time;
+    let cx = 0.5 * aspect;
+
+    let c1 = vec2<f32>(cx + 0.30 * cos(t * 0.9), 0.5 + 0.30 * sin(t * 1.1));
+    let c2 = vec2<f32>(cx + 0.35 * cos(t * 1.3 + 2.0), 0.5 + 0.25 * sin(t * 0.7 + 1.0));
+    let c3 = vec2<f32>(cx + 0.25 * sin(t * 1.7), 0.5 + 0.30 * cos(t * 1.2));
+
+    let r2 = 0.020;
+    let f1 = r2 / dot(p - c1, p - c1);
+    let f2 = r2 / dot(p - c2, p - c2);
+    let f3 = r2 / dot(p - c3, p - c3);
+    let field = f1 + f2 + f3;
+
+    let c = smoothstep(0.9, 1.0, field);
+    let col = mix(vec3<f32>(0.03, 0.02, 0.08), vec3<f32>(0.95, 0.45, 0.80), c);
+    return vec4<f32>(col, 1.0);
 }
