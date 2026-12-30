@@ -39,7 +39,8 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
 
 
     let c = smoothstep(0.5, 0.52, field);
-    let col = mix(vec3<f32>(0.03, 0.02, 0.08), vec3<f32>(0.95, 0.45, 0.80), c);
+    let glow = vec3<f32>(0.9, 0.4 + 0.4 * sin(t), 0.8);
+    let col = mix(vec3<f32>(0.03, 0.02, 0.08), glow, c);
     return vec4<f32>(col, 1.0);
 
 }
