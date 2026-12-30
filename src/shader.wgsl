@@ -23,6 +23,6 @@ fn vs_main(@builtin(vertex_index) index: u32) -> VertexOutput {
 @fragment
 fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
     let d = distance(in.uv, vec2<f32>(0.5, 0.5));
-    let c = 1.0 - smoothstep(0.2, 0.22, d);
+    let c = 1.0 - smoothstep(0.0, 0.02, abs(d - 0.2));
     return vec4<f32>(c, c, c, 1.0);
 }
