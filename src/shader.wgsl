@@ -30,12 +30,14 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
     let c1 = vec2<f32>(cx + 0.30 * cos(t * 0.9), 0.5 + 0.30 * sin(t * 1.1));
     let c2 = vec2<f32>(cx + 0.35 * cos(t * 1.3 + 2.0), 0.5 + 0.25 * sin(t * 0.7 + 1.0));
     let c3 = vec2<f32>(cx + 0.25 * sin(t * 1.7), 0.5 + 0.30 * cos(t * 1.2));
+    let c4 = vec2<f32>(cx + 0.28 * cos(t * 1.5 + 3.0), 0.5 + 0.28 * sin(t * 0.8 + 2.0));
 
-    let r2 = 0.045;
+    let r2 = 0.020 + 0.012 * sin(t * 2.0);
     let f1 = r2 / dot(p - c1, p - c1);
     let f2 = r2 / dot(p - c2, p - c2);
     let f3 = r2 / dot(p - c3, p - c3);
-    let field = f1 + f2 + f3;
+    let f4 = r2 / dot(p - c4, p - c4);
+    let field = f1 + f2 + f3 + f4;
 
     let c = smoothstep(0.9, 1.0, field);
     let bg = vec3<f32>(0.0, in.uv.y * 0.5, in.uv.y * 0.9); 
