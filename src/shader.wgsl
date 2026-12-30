@@ -31,7 +31,7 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
     let c2 = vec2<f32>(cx + 0.35 * cos(t * 1.3 + 2.0), 0.5 + 0.25 * sin(t * 0.7 + 1.0));
     let c3 = vec2<f32>(cx + 0.25 * sin(t * 1.7), 0.5 + 0.30 * cos(t * 1.2));
 
-    let r2 = 0.020 + 0.012 * sin(t * 2.0);
+    let r2 = 0.045;
     let f1 = r2 / dot(p - c1, p - c1);
     let f2 = r2 / dot(p - c2, p - c2);
     let f3 = r2 / dot(p - c3, p - c3);
