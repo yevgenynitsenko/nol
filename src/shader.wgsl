@@ -27,9 +27,9 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
     let t = u.time;
     let cx = 0.5 * aspect;
 
-    let c1 = vec2<f32>(cx + 0.30 * cos(t * 0.9), 0.5 + 0.30 * sin(t * 1.1));
-    let c2 = vec2<f32>(cx + 0.35 * cos(t * 1.3 + 2.0), 0.5 + 0.25 * sin(t * 0.7 + 1.0));
-    let c3 = vec2<f32>(cx + 0.25 * sin(t * 1.7), 0.5 + 0.30 * cos(t * 1.2));
+    let c1 = vec2<f32>(cx + 0.50 * cos(t * 0.9), 0.5 + 0.45 * sin(t * 1.1));
+    let c2 = vec2<f32>(cx + 0.55 * cos(t * 1.3 + 2.0), 0.5 + 0.40 * sin(t * 0.7 + 1.0));
+    let c3 = vec2<f32>(cx + 0.45 * sin(t * 1.7), 0.5 + 0.45 * cos(t * 1.2));
 
     let r2 = 0.020;
     let f1 = r2 / dot(p - c1, p - c1);
