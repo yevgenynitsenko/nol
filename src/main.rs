@@ -23,6 +23,7 @@ struct State {
     uniform_buffer: wgpu::Buffer,
     bind_group: wgpu::BindGroup,
     start_time: std::time::Instant,
+    paused: bool,
 }
 
 impl State {
@@ -169,6 +170,7 @@ impl State {
             uniform_buffer,
             bind_group,
             start_time: std::time::Instant::now(),
+            paused: false,
         }
     }
 
@@ -273,29 +275,36 @@ impl ApplicationHandler for App {
                 state.window.set_title(&format!("nol {}x{}", new_size.width, new_size.height));
                 state.window.request_redraw();
             }
-
-            WindowEvent::KeyboardInput { event, ..} => {
+            WindowEvent::KeyboardInput { event, .. } => {
                 if event.state == winit::event::ElementState::Pressed {
                     if event.logical_key
-                        ==winit::keyboard::Key::Named(winit::keyboard::NamedKey::Escape)
-                        {
-                            event_loop.exit();
-                        }
+                        == winit::keyboard::Key::Named(winit::keyboard::NamedKey::Escape)
+                    {
+                        event_loop.exit();
+                    }
                     if event.logical_key
                         == winit::keyboard::Key::Named(winit::keyboard::NamedKey::Space)
                     {
                         println!("прошло {:.1} сек", state.start_time.elapsed().as_secs_f32());
                     }
+                    if let winit::keyboard::Key::Character(s) = &event.logical_key {
+                        if s.as_str() == "p" {
+                            state.paused = !state.paused;
+                            state.window.request_redraw();
+                        }
+                    }
                 }
             }
             WindowEvent::RedrawRequested => {
-                match state.render() {
-                    Ok(()) => {}
-                    Err(wgpu::SurfaceError::Lost) => {
-                        let size = state.size;
-                        state.resize(size);
+                if !state.paused {
+                    match state.render() {
+                        Ok(()) => {}
+                        Err(wgpu::SurfaceError::Lost) => {
+                            let size = state.size;
+                            state.resize(size);
+                        }
+                        Err(e) => eprintln!("render error: {:?}", e),
                     }
-                    Err(e) => eprintln!("render error: {:?}", e),
                 }
             }
             _ => {}
