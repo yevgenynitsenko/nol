@@ -270,6 +270,7 @@ impl ApplicationHandler for App {
             }
             WindowEvent::Resized(new_size) => {
                 state.resize(new_size);
+                state.window.set_title(&format!("nol {}x{}", new_size.width, new_size.height));
                 state.window.request_redraw();
             }
 
