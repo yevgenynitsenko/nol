@@ -24,6 +24,7 @@ struct State {
     bind_group: wgpu::BindGroup,
     start_time: std::time::Instant,
     paused: bool,
+    speed: f32,
 }
 
 impl State {
@@ -171,6 +172,7 @@ impl State {
             bind_group,
             start_time: std::time::Instant::now(),
             paused: false,
+            speed: 1.0,
         }
     }
 
@@ -188,7 +190,7 @@ impl State {
         let uniforms = Uniforms {
             resolution: [self.config.width as f32, self.config.height as f32],
             time: elapsed,
-            speed: 0.5,
+            speed: self.speed,
         };
         self.queue
             .write_buffer(&self.uniform_buffer, 0, bytemuck::cast_slice(&[uniforms]));
@@ -292,6 +294,16 @@ impl ApplicationHandler for App {
                             state.paused = !state.paused;
                             state.window.request_redraw();
                         }
+                    }
+                    if event.logical_key
+                        == winit::keyboard::Key::Named(winit::keyboard::NamedKey::ArrowUp)
+                    {
+                        state.speed = state.speed + 0.5;
+                    }
+                    if event.logical_key
+                        == winit::keyboard::Key::Named(winit::keyboard::NamedKey::ArrowDown)
+                    {
+                        state.speed = state.speed - 0.5;
                     }
                 }
             }
