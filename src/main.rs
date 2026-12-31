@@ -280,6 +280,11 @@ impl ApplicationHandler for App {
                         {
                             event_loop.exit();
                         }
+                    if event.logical_key
+                        == winit::keyboard::Key::Named(winit::keyboard::NamedKey::Space)
+                    {
+                        println!("прошло {:.1} сек", state.start_time.elapsed().as_secs_f32());
+                    }
                 }
             }
             WindowEvent::RedrawRequested => {
