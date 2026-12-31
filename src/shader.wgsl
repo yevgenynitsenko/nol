@@ -1,7 +1,7 @@
 struct Uniforms {
     resolution: vec2<f32>,
     time: f32,
-    _pad: f32,
+    speed: f32,
 };
 
 @group(0) @binding(0) var<uniform> u: Uniforms;
@@ -24,7 +24,7 @@ fn vs_main(@builtin(vertex_index) index: u32) -> VertexOutput {
 fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
     let aspect = u.resolution.x / u.resolution.y;
     let p = vec2<f32>(in.uv.x * aspect, in.uv.y);
-    let t = u.time;
+    let t = u.time * u.speed;
     let cx = 0.5 * aspect;
 
     let c1 = vec2<f32>(cx + 0.50 * cos(t * 0.9), 0.5 + 0.45 * sin(t * 1.1));

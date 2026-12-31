@@ -9,7 +9,7 @@ use winit::window::{Window, WindowId};
 struct Uniforms {
     resolution: [f32; 2],
     time: f32,
-    _pad: f32,
+    speed: f32,
 }
 
 struct State {
@@ -188,7 +188,7 @@ impl State {
         let uniforms = Uniforms {
             resolution: [self.config.width as f32, self.config.height as f32],
             time: elapsed,
-            _pad: 0.0,
+            speed: 0.5,
         };
         self.queue
             .write_buffer(&self.uniform_buffer, 0, bytemuck::cast_slice(&[uniforms]));
