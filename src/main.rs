@@ -272,6 +272,16 @@ impl ApplicationHandler for App {
                 state.resize(new_size);
                 state.window.request_redraw();
             }
+
+            WindowEvent::KeyboardInput { event, ..} => {
+                if event.state == winit::event::ElementState::Pressed {
+                    if event.logical_key
+                        ==winit::keyboard::Key::Named(winit::keyboard::NamedKey::Escape)
+                        {
+                            event_loop.exit();
+                        }
+                }
+            }
             WindowEvent::RedrawRequested => {
                 match state.render() {
                     Ok(()) => {}
